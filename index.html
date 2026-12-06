@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TortuNauta &amp; Schnauzer: Odisea Estelar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">8-BIT EDITION</span>
+        <h1>TORTUNAUTA &amp; SCHNAUZER</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="pixel-btn" type="button" title="Activar/Silenciar audio (M)">🔊 MÚSICA: ON</button>
+        <button id="btn-pause" class="pixel-btn" type="button" title="Pausar (P)">⏸ PAUSA</button>
+      </div>
+    </header>
+
+    <div class="hud" aria-live="polite">
+      <div class="hud-item">
+        <span class="hud-label">PUNTOS</span>
+        <span id="hud-score" class="hud-value">000000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ESTRELLAS</span>
+        <span id="hud-stars" class="hud-value">★ 00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PLANETA</span>
+        <span id="hud-planet" class="hud-value">1-1 LUNA CRÁTER</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">VIDAS</span>
+        <span id="hud-lives" class="hud-value hearts">♥♥♥</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ARMA / SCHNAUZER</span>
+        <span id="hud-power" class="hud-value power-tag">LÁSER MK-I</span>
+      </div>
+    </div>
+
+    <main class="stage-frame">
+      <canvas id="game-canvas" width="640" height="360"></canvas>
+
+      <!-- Pantalla de Inicio -->
+      <div id="screen-start" class="overlay visible">
+        <div class="overlay-card">
+          <div class="pixel-emblem">🐢🚀 🐕✨</div>
+          <h2>ODISEA ESTELAR</h2>
+          <p class="story-text">
+            ¡El maestro <strong>TortuNauta</strong> y su fiel perrito <strong>Schnauzer</strong> han despegado!
+            Recorre 3 planetas hostiles, recolecta estrellas cósmicas y defiende tu camino contra
+            cometas, meteoros y monstruos alienígenas con tu pistola espacial.
+          </p>
+          <div class="controls-grid">
+            <div class="control-box">
+              <span class="key-cap">◀ ▶</span>
+              <span>Moverse</span>
+            </div>
+            <div class="control-box">
+              <span class="key-cap">▲</span>
+              <span>Saltar</span>
+            </div>
+            <div class="control-box">
+              <span class="key-cap">▼</span>
+              <span>Agacharse</span>
+            </div>
+            <div class="control-box">
+              <span class="key-cap">CLIC IZQ</span>
+              <span>Pistola Espacial</span>
+            </div>
+          </div>
+          <p class="tip-text">Consejo: ¡También puedes aplastar monstruos saltando encima, romper bloques [?] y tu Schnauzer atrapará estrellas cercanas y ladrará a los enemigos!</p>
+          <button id="btn-start" class="pixel-btn primary" type="button">▶ DESPEGAR MISIÓN</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Transición de Planeta -->
+      <div id="screen-transition" class="overlay">
+        <div class="overlay-card compact">
+          <p id="transition-subtitle" class="badge-text">PLANETA COMPLETADO</p>
+          <h2 id="transition-title">RUMBO A MARTE CARMESÍ</h2>
+          <p id="transition-desc" class="story-text"></p>
+          <div id="transition-stats" class="stats-row"></div>
+          <button id="btn-next-planet" class="pixel-btn primary" type="button">SIGUIENTE PLANETA ▶</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Pausa -->
+      <div id="screen-pause" class="overlay">
+        <div class="overlay-card compact">
+          <h2>PAUSA</h2>
+          <p class="story-text">TortuNauta y Schnauzer están flotando en órbita.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="pixel-btn primary" type="button">▶ CONTINUAR</button>
+            <button id="btn-restart-pause" class="pixel-btn" type="button">↺ REINICIAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de Game Over -->
+      <div id="screen-gameover" class="overlay">
+        <div class="overlay-card compact">
+          <h2 class="danger">GAME OVER</h2>
+          <p id="gameover-reason" class="story-text">Los meteoros y monstruos detuvieron la expedición.</p>
+          <div id="gameover-stats" class="stats-row"></div>
+          <button id="btn-retry" class="pixel-btn primary" type="button">↺ REINTENTAR MISIÓN</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Victoria -->
+      <div id="screen-victory" class="overlay">
+        <div class="overlay-card">
+          <div class="pixel-emblem">🏆🐢🐕🌟</div>
+          <h2 class="gold">¡GALAXIA SALVADA!</h2>
+          <p class="story-text">
+            ¡Derrotaste al Rey Cometa-X y completaste los 3 planetas junto a tu inseparable Schnauzer espacial!
+          </p>
+          <div id="victory-stats" class="stats-row"></div>
+          <button id="btn-play-again" class="pixel-btn primary" type="button">▶ JUGAR DE NUEVO</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-bar">
+      <span>CONTROLES: <strong>FLECHAS</strong> = MOVER / SALTAR</span>
+      <span>•</span>
+      <span><strong>CLIC IZQUIERDO</strong> = DISPARAR HACIA EL CURSOR</span>
+      <span>•</span>
+      <span><strong>P</strong> = PAUSA &nbsp;|&nbsp; <strong>M</strong> = AUDIO</span>
+    </footer>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/sprites.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
